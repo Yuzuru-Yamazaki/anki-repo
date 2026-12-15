@@ -9,6 +9,7 @@ Shared Anki packages plus a fast generator that builds them from plain text or J
 | `implementation_plan.md` | Spec for the Anki-compatible flashcards workspace |
 | `school.json` / `school.apkg` | Single package with a `School` root deck and nested grade/subject subdecks |
 | `grade11.json` / `grade11.apkg` | Exhaustive Grade 11 Agriculture deck: 2,188 notes across all 16 units and their numbered topic subdecks |
+| `grade11-biology.json` / `grade11-biology.apkg` | Exhaustive Grade 11 Biology deck: 1,600 notes (mixed basic/cloze) across all 6 units and their numbered topic/subtopic subdecks |
 | `src/` | Rust implementation of `apkggen` (library + CLI) |
 | `tests/cli.rs` | Rust integration tests |
 | `apkggen.py` | Original Python implementation, kept as a reference |
@@ -72,6 +73,24 @@ Rebuild it with the Rust binary or the Python reference:
 ```bash
 ./target/release/apkggen grade11.json -o grade11.apkg
 python3 apkggen.py grade11.json -o grade11.apkg
+```
+
+## Grade 11 Biology deck
+
+`grade11-biology.apkg` is generated from `grade11-biology.json`. It covers all 6 units of the Grade 11 Biology student textbook (Biology and Technology; Animals; Enzymes; Genetics; The Human Body Systems; Population and Natural Resources). Deck names use `School::Grade 11::Biology::Unit NN::X.Y[::X.Y.Z] Topic`, with zero-padded unit numbers and numbered subtopics nested under their parent topics. Cards are a mix of `basic` (explanations, comparisons, processes, why/how) and `cloze` (terms, names, numbers, definitions, lists/steps) notes. All cards carry `grade11`, `biology`, `ethiopia`, `curriculum`, and per-unit tags.
+
+```text
+School::Grade 11::Biology
++-- Unit 01::1.2 Biology and technology::1.2.1 The benefits of biology to technology
++-- Unit 03::3.2 Properties and functions of enzymes::3.2.2 The function of enzymes
++-- Unit 04::4.7 Non-Mendelian inheritance::4.7.1 Co-dominance, Incomplete dominance and Multiple alleles
++-- Unit 06::6.5 Impact of human activities on the environment::6.5.4 Ozone layer depletion
+```
+
+Rebuild it with:
+
+```bash
+python3 apkggen.py grade11-biology.json -o grade11-biology.apkg
 ```
 
 ## `.txt` format
